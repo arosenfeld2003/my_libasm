@@ -92,11 +92,50 @@ ret
 ## Installation
 
 ### Prerequisites
-- **NASM** (Netwide Assembler) - `brew install nasm` on macOS
-- **GCC** or **Clang** - For compiling test suite
-- **Make** - Build automation
+- **NASM** (Netwide Assembler) - `brew install nasm` on macOS or `apt-get install nasm` on Linux
+- **GCC** - For linking and compiling test suite
+- **Make** - Build automation (optional, for using Makefile)
 
-### Build the Library
+### How to Compile Assembly with NASM
+
+Example assembly file using one of our functions:
+
+```bash
+$> cat example.asm
+```
+```asm
+global    _main
+extern    _my_strlen
+
+section   .text
+_main:
+    push      rbx                    ; Align stack
+    lea       rdi, [rel message]     ; First argument: pointer to string
+    call      _my_strlen             ; Call our assembly function
+    pop       rbx                    ; Restore stack
+    ret
+
+section   .data
+message:  db        "Hello, world", 0
+```
+
+How to compile:
+
+```bash
+# macOS
+$> nasm -fmacho64 example.asm
+$> nasm -fmacho64 src/my_strlen.asm
+
+# Linux
+$> nasm -felf64 example.asm
+$> nasm -felf64 src/my_strlen.asm
+
+# Link with gcc
+$> gcc example.o my_strlen.o -o example
+$> ./example
+```
+
+### Build the Complete Library
 
 ```bash
 make
@@ -118,7 +157,7 @@ make test     # Run test suite only
 ```
 
 The Makefile automatically:
-- Detects macOS vs Linux for platform-specific flags
+- Detects macOS vs Linux for platform-specific flags (`-fmacho64` vs `-felf64`)
 - Discovers all `.asm` files in `src/`
 - Compiles for x86_64 architecture (including Apple Silicon Macs)
 - Links all object files into a static library
