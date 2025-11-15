@@ -29,7 +29,7 @@ int main(void)
 
         // Phase 2: Memory Operations
         {"my_memset", test_memset, 1},
-        {"my_memcpy", test_memcpy, 0},
+        {"my_memcpy", test_memcpy, 1},
 
         // Phase 3: String Comparisons
         {"my_strcmp", test_strcmp, 0},

@@ -3,11 +3,6 @@
 // Stub implementations for tests not yet written
 // These will be replaced one by one as we implement each function
 
-int test_memcpy(void) {
-    printf("  (not implemented yet)\n");
-    return 0;
-}
-
 int test_strcmp(void) {
     printf("  (not implemented yet)\n");
     return 0;
