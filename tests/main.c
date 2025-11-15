@@ -33,7 +33,7 @@ int main(void)
 
         // Phase 3: String Comparisons
         {"my_strcmp", test_strcmp, 1},
-        {"my_strncmp", test_strncmp, 0},
+        {"my_strncmp", test_strncmp, 1},
         {"my_strcasecmp", test_strcasecmp, 0},
 
         // Phase 4: Advanced Operations
