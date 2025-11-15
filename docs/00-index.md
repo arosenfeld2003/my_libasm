@@ -34,6 +34,14 @@ Welcome to your x86-64 assembly reference guide! Read these in order to build yo
    - Error handling
    - Official sources and verification
 
+6. **[Thinking in Assembly](06-thinking-in-assembly.md)** - The cognitive journey
+   - The abstraction ladder (JS → C → Assembly)
+   - What are registers, really?
+   - Mental models and metaphors
+   - Step-by-step: writing strlen from scratch
+   - Common mental traps and how to avoid them
+   - The gap between reading and writing assembly
+
 ## Function Implementation Guide
 
 Suggested order from simplest to most complex:
