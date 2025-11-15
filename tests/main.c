@@ -54,7 +54,7 @@ int main(void)
 
     for (int i = 0; i < total_tests; i++) {
         if (!tests[i].enabled) {
-            printf("⊘ SKIP: %s (not yet implemented)\n", tests[i].name);
+            printf("SKIP: %s (not yet implemented)\n", tests[i].name);
             skipped++;
             continue;
         }
@@ -63,10 +63,10 @@ int main(void)
         int result = tests[i].test_func();
 
         if (result == 0) {
-            printf("✓ PASS: %s\n", tests[i].name);
+            printf("PASS: %s\n", tests[i].name);
             passed++;
         } else {
-            printf("✗ FAIL: %s\n", tests[i].name);
+            printf("FAIL: %s\n", tests[i].name);
             failed++;
         }
         printf("\n");
@@ -79,13 +79,13 @@ int main(void)
     printf("Total:   %d\n", total_tests);
 
     if (failed > 0) {
-        printf("\n❌ Some tests failed!\n");
+        printf("\nSome tests failed!\n");
         return 1;
     } else if (passed == 0) {
-        printf("\n⚠️  No tests were run!\n");
+        printf("\nNo tests were run!\n");
         return 1;
     } else {
-        printf("\n✅ All tests passed!\n");
+        printf("\nAll tests passed!\n");
         return 0;
     }
 }

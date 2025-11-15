@@ -556,10 +556,10 @@ To truly "think in assembly," I need to:
 
 **The gap between understanding and doing is REAL.**
 
-- I can read assembly ✅
-- I can explain assembly ✅
-- I can modify assembly ✅
-- I can write assembly from scratch... 🤔 (still building this muscle)
+- I can read assembly [YES]
+- I can explain assembly [YES]
+- I can modify assembly [YES]
+- I can write assembly from scratch... (still building this muscle)
 
 The only way to cross that gap: **practice writing**.
 
@@ -647,7 +647,7 @@ Here's what I was missing: registers have **multiple names** depending on how mu
 ### Why My Code Didn't Work
 
 ```asm
-cmp byte [rdi], rsi    ; ❌ Comparing 1 byte to 8 bytes!
+cmp byte [rdi], rsi    ; WRONG: Comparing 1 byte to 8 bytes!
 ```
 
 The CPU can't compare different sizes. It's like asking:
@@ -667,7 +667,7 @@ cmp al, sil               ; Compare byte to byte (al vs sil)
 
 **Option 2**: Compare byte in memory to 8-bit register
 ```asm
-cmp byte [rdi], sil      ; ✅ Both are bytes now
+cmp byte [rdi], sil      ; CORRECT: Both are bytes now
 ```
 
 ### What is `movzx`?

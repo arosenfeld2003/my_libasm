@@ -205,17 +205,17 @@ Output:
 === Running libasm Test Suite ===
 
 Testing my_strlen...
-  ✓ Empty string
-  ✓ Single character
-  ✓ Normal string
+  PASS: Empty string
+  PASS: Single character
+  PASS: Normal string
   ...
-✓ PASS: my_strlen
+PASS: my_strlen
 
 Testing my_strchr...
-  ✓ Find first character
-  ✓ Find middle character
+  PASS: Find first character
+  PASS: Find middle character
   ...
-✓ PASS: my_strchr
+PASS: my_strchr
 
 ...
 
@@ -225,7 +225,7 @@ Failed:  0
 Skipped: 0
 Total:   11
 
-✅ All tests passed!
+All tests passed!
 ```
 
 ### Project Structure

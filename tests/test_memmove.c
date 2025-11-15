@@ -5,16 +5,16 @@
 #define ASSERT_MEMMOVE(buf_std, dest_std, ret_std, buf_my, dest_my, ret_my, size, test_name) \
     do { \
         if (memcmp(buf_std, buf_my, size) != 0) { \
-            printf("  ✗ %s: memory contents differ\n", test_name); \
+            printf("  FAIL %s: memory contents differ\n", test_name); \
             return 1; \
         } else if (ret_std != dest_std) { \
-            printf("  ✗ %s: standard return value incorrect (expected %p, got %p)\n", test_name, (void*)dest_std, (void*)ret_std); \
+            printf("  FAIL %s: standard return value incorrect (expected %p, got %p)\n", test_name, (void*)dest_std, (void*)ret_std); \
             return 1; \
         } else if (ret_my != dest_my) { \
-            printf("  ✗ %s: return value incorrect (expected %p, got %p)\n", test_name, (void*)dest_my, (void*)ret_my); \
+            printf("  FAIL %s: return value incorrect (expected %p, got %p)\n", test_name, (void*)dest_my, (void*)ret_my); \
             return 1; \
         } else { \
-            printf("  ✓ %s\n", test_name); \
+            printf("  PASS %s\n", test_name); \
         } \
     } while(0)
 

@@ -9,10 +9,10 @@
         int expected = strncmp(s1, s2, n); \
         int actual = my_strncmp(s1, s2, n); \
         if (SIGN(expected) != SIGN(actual)) { \
-            printf("  ✗ %s: expected %d, got %d\n", test_name, expected, actual); \
+            printf("  FAIL %s: expected %d, got %d\n", test_name, expected, actual); \
             return 1; \
         } else { \
-            printf("  ✓ %s\n", test_name); \
+            printf("  PASS %s\n", test_name); \
         } \
     } while(0)
 

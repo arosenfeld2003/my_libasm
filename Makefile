@@ -52,7 +52,7 @@ RESET = \033[0m
 .PHONY: all clean fclean re test help directories
 
 all: directories $(NAME)
-	@echo "$(GREEN)✓ Library $(NAME) built successfully$(RESET)"
+	@echo "$(GREEN)Library $(NAME) built successfully$(RESET)"
 
 # Create necessary directories
 directories:

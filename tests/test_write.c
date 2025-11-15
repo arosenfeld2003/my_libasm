@@ -7,10 +7,10 @@
 #define ASSERT_EQUAL(expected, actual, test_name) \
     do { \
         if ((expected) != (actual)) { \
-            printf("  ✗ %s: expected %zd, got %zd\n", test_name, (ssize_t)(expected), (ssize_t)(actual)); \
+            printf("  FAIL %s: expected %zd, got %zd\n", test_name, (ssize_t)(expected), (ssize_t)(actual)); \
             return 1; \
         } else { \
-            printf("  ✓ %s\n", test_name); \
+            printf("  PASS %s\n", test_name); \
         } \
     } while(0)
 
@@ -28,7 +28,7 @@ int test_write(void)
     // Test 2: Write to file
     fd = open("/tmp/test_write.txt", O_WRONLY | O_CREAT | O_TRUNC, 0644);
     if (fd < 0) {
-        printf("  ✗ Failed to open test file\n");
+        printf("  FAIL Failed to open test file\n");
         return 1;
     }
     expected = write(fd, "Test", 4);

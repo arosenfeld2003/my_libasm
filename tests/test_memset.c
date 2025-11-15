@@ -6,13 +6,13 @@
     do { \
         (void)ret_std; \
         if (memcmp(buf_std, buf_my, size) != 0) { \
-            printf("  ✗ %s: memory contents differ\n", test_name); \
+            printf("  FAIL %s: memory contents differ\n", test_name); \
             return 1; \
         } else if (buf_my != ret_my) { \
-            printf("  ✗ %s: return value incorrect (expected %p, got %p)\n", test_name, (void*)buf_my, (void*)ret_my); \
+            printf("  FAIL %s: return value incorrect (expected %p, got %p)\n", test_name, (void*)buf_my, (void*)ret_my); \
             return 1; \
         } else { \
-            printf("  ✓ %s\n", test_name); \
+            printf("  PASS %s\n", test_name); \
         } \
     } while(0)
 

@@ -7,20 +7,20 @@
 #define ASSERT_EQUAL(expected, actual, test_name) \
     do { \
         if ((expected) != (actual)) { \
-            printf("  ✗ %s: expected %zd, got %zd\n", test_name, (ssize_t)(expected), (ssize_t)(actual)); \
+            printf("  FAIL %s: expected %zd, got %zd\n", test_name, (ssize_t)(expected), (ssize_t)(actual)); \
             return 1; \
         } else { \
-            printf("  ✓ %s\n", test_name); \
+            printf("  PASS %s\n", test_name); \
         } \
     } while(0)
 
 #define ASSERT_STR_EQUAL(expected, actual, test_name) \
     do { \
         if (strcmp(expected, actual) != 0) { \
-            printf("  ✗ %s: expected \"%s\", got \"%s\"\n", test_name, expected, actual); \
+            printf("  FAIL %s: expected \"%s\", got \"%s\"\n", test_name, expected, actual); \
             return 1; \
         } else { \
-            printf("  ✓ %s\n", test_name); \
+            printf("  PASS %s\n", test_name); \
         } \
     } while(0)
 

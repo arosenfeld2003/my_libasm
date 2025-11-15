@@ -5,10 +5,10 @@
 #define ASSERT_EQUAL(expected, actual, test_name) \
     do { \
         if ((expected) != (actual)) { \
-            printf("  ✗ %s: expected %p, got %p\n", test_name, (void*)(expected), (void*)(actual)); \
+            printf("  FAIL %s: expected %p, got %p\n", test_name, (void*)(expected), (void*)(actual)); \
             return 1; \
         } else { \
-            printf("  ✓ %s\n", test_name); \
+            printf("  PASS %s\n", test_name); \
         } \
     } while(0)
 
