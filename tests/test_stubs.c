@@ -3,11 +3,6 @@
 // Stub implementations for tests not yet written
 // These will be replaced one by one as we implement each function
 
-int test_memmove(void) {
-    printf("  (not implemented yet)\n");
-    return 0;
-}
-
 int test_index(void) {
     printf("  (not implemented yet)\n");
     return 0;

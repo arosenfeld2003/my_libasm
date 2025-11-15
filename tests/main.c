@@ -37,7 +37,7 @@ int main(void)
         {"my_strcasecmp", test_strcasecmp, 1},
 
         // Phase 4: Advanced Operations
-        {"my_memmove", test_memmove, 0},
+        {"my_memmove", test_memmove, 1},
         {"my_index", test_index, 0},
 
         // Phase 5: System Calls
