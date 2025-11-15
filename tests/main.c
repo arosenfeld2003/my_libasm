@@ -28,7 +28,7 @@ int main(void)
         {"my_strchr", test_strchr, 1},
 
         // Phase 2: Memory Operations
-        {"my_memset", test_memset, 0},
+        {"my_memset", test_memset, 1},
         {"my_memcpy", test_memcpy, 0},
 
         // Phase 3: String Comparisons
