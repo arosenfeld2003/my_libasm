@@ -25,7 +25,7 @@ int main(void)
     test_suite_t tests[] = {
         // Phase 1: Foundation
         {"my_strlen", test_strlen, 1},
-        {"my_strchr", test_strchr, 0},
+        {"my_strchr", test_strchr, 1},
 
         // Phase 2: Memory Operations
         {"my_memset", test_memset, 0},
