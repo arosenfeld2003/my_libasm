@@ -41,7 +41,7 @@ int main(void)
         {"my_index", test_index, 1},
 
         // Phase 5: System Calls
-        {"my_write", test_write, 0},
+        {"my_write", test_write, 1},
         {"my_read", test_read, 0},
     };
 

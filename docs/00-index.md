@@ -28,6 +28,12 @@ Welcome to your x86-64 assembly reference guide! Read these in order to build yo
    - Memory addressing modes
    - Compilation commands
 
+5. **[System Calls](05-syscalls.md)** - Making system calls on macOS
+   - macOS syscall numbering (0x2000000 offset)
+   - Calling convention for syscalls
+   - Error handling
+   - Official sources and verification
+
 ## Function Implementation Guide
 
 Suggested order from simplest to most complex:
