@@ -42,7 +42,7 @@ int main(void)
 
         // Phase 5: System Calls
         {"my_write", test_write, 1},
-        {"my_read", test_read, 0},
+        {"my_read", test_read, 1},
     };
 
     int total_tests = sizeof(tests) / sizeof(tests[0]);
