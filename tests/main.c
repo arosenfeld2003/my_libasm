@@ -32,7 +32,7 @@ int main(void)
         {"my_memcpy", test_memcpy, 1},
 
         // Phase 3: String Comparisons
-        {"my_strcmp", test_strcmp, 0},
+        {"my_strcmp", test_strcmp, 1},
         {"my_strncmp", test_strncmp, 0},
         {"my_strcasecmp", test_strcasecmp, 0},
 
