@@ -14,37 +14,29 @@ CC = gcc
 # Detect OS for proper flags
 UNAME_S := $(shell uname -s)
 ifeq ($(UNAME_S),Darwin)
-    # macOS
+    # macOS - compile for x86_64 (works on both Intel and Apple Silicon via Rosetta)
     NASM_FLAGS = -f macho64
     NASM_DEFINES = -D__MACOS__
+    ARCH_FLAGS = -arch x86_64
 else ifeq ($(UNAME_S),Linux)
     # Linux
     NASM_FLAGS = -f elf64
     NASM_DEFINES = -D__LINUX__
+    ARCH_FLAGS =
 else
     $(error Unsupported operating system: $(UNAME_S))
 endif
 
 # Additional flags
 NASM_FLAGS += -g $(NASM_DEFINES)
-CFLAGS = -Wall -Wextra -Werror -I.
-LDFLAGS = -L. -lasm
+CFLAGS = -Wall -Wextra -Werror -I. $(ARCH_FLAGS)
+LDFLAGS = -L. -lasm $(ARCH_FLAGS)
 
-# Assembly source files
-ASM_SRCS = my_strlen.asm \
-           my_strchr.asm \
-           my_memset.asm \
-           my_memcpy.asm \
-           my_strcmp.asm \
-           my_memmove.asm \
-           my_strncmp.asm \
-           my_strcasecmp.asm \
-           my_index.asm \
-           my_read.asm \
-           my_write.asm
+# Assembly source files (automatically discover all .asm files in src/)
+ASM_SRCS = $(wildcard $(SRC_DIR)/*.asm)
 
 # Object files
-ASM_OBJS = $(addprefix $(BUILD_DIR)/, $(ASM_SRCS:.asm=.o))
+ASM_OBJS = $(patsubst $(SRC_DIR)/%.asm,$(BUILD_DIR)/%.o,$(ASM_SRCS))
 
 # Test files
 TEST_SRCS = $(wildcard $(TEST_DIR)/*.c)
