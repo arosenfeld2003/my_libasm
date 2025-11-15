@@ -38,7 +38,7 @@ int main(void)
 
         // Phase 4: Advanced Operations
         {"my_memmove", test_memmove, 1},
-        {"my_index", test_index, 0},
+        {"my_index", test_index, 1},
 
         // Phase 5: System Calls
         {"my_write", test_write, 0},
